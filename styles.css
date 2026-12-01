@@ -520,71 +520,80 @@ html{background:var(--bg)}
 @media print{.record-concept-image{overflow:visible;max-width:none}.record-concept-image img{min-width:0;border-color:#ddd}.record-concept-image .diagram-light{display:block!important}.record-concept-image .diagram-dark{display:none!important}}
 
 
-/* Personal research mascot */
-.site-mascot{
-  --eye-x:0px;--eye-y:0px;
-  --mascot-fur:color-mix(in srgb,var(--ink) 92%,var(--bg) 8%);
-  --mascot-face:var(--bg);
-  --mascot-accent:#82977b;
-  position:fixed;right:18px;bottom:12px;z-index:30;
-  width:92px;height:98px;padding:0;border:0;background:transparent;
-  color:var(--mascot-fur);cursor:pointer;display:grid;place-items:end center;
-  -webkit-tap-highlight-color:transparent;
-  transition:transform 220ms cubic-bezier(.2,.8,.3,1),opacity 180ms ease;
+/* Pixel portfolio terminal */
+.site-terminal{
+  --terminal-accent:#82977b;
+  position:fixed;right:16px;bottom:12px;z-index:40;
+  font-family:var(--mono,var(--sans));
 }
-.mascot-cat{
-  width:82px;height:86px;display:block;overflow:visible;
-  filter:drop-shadow(0 8px 16px color-mix(in srgb,#000 18%,transparent));
-  transform-origin:50% 100%;
+.terminal-buddy{
+  position:relative;width:76px;height:78px;padding:0;border:0;background:transparent;
+  color:var(--ink);cursor:pointer;display:block;-webkit-tap-highlight-color:transparent;
 }
-.mascot-head,.mascot-body{fill:var(--mascot-fur)}
-.mascot-chest{fill:none;stroke:color-mix(in srgb,var(--mascot-face) 35%,transparent);stroke-width:1.5;stroke-linecap:round}
-.mascot-ear-detail,.mascot-paw,.mascot-mouth,.mascot-whiskers{fill:none;stroke:var(--mascot-face);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.mascot-eye-shape{fill:var(--mascot-face);transform-origin:center;animation:mascot-blink 8.4s infinite}
-.mascot-pupil{fill:var(--mascot-accent);transform:translate(var(--eye-x),var(--eye-y));transition:transform 70ms ease-out}
-.mascot-nose{fill:var(--mascot-face)}
-.mascot-tail{fill:none;stroke:var(--mascot-fur);stroke-width:8;stroke-linecap:round}
-.mascot-tail-wrap{transform-origin:66px 72px;animation:mascot-tail-idle 3.8s ease-in-out infinite}
-.mascot-collar{fill:none;stroke:var(--mascot-accent);stroke-width:2.4;stroke-linecap:round}
-.mascot-tag{fill:var(--mascot-accent)}
-.mascot-head-wrap{transform-origin:48px 55px;transition:transform 180ms ease}
-.mascot-paw-left,.mascot-paw-right{transition:transform 180ms ease}
-.site-mascot:hover .mascot-head-wrap,.site-mascot:focus-visible .mascot-head-wrap{transform:rotate(-3deg) translateY(-1px)}
-.site-mascot:hover .mascot-tail-wrap,.site-mascot:focus-visible .mascot-tail-wrap{animation-duration:.8s}
-.site-mascot:focus-visible{outline:1px solid var(--focus);outline-offset:0;border-radius:4px}
-.mascot-thought{
-  position:absolute;right:75px;bottom:64px;min-width:max-content;white-space:nowrap;
-  padding:5px 8px;border:1px solid var(--line);background:var(--bg);
-  color:var(--muted);font:10px/1.25 var(--mono,var(--sans));
-  opacity:0;transform:translate(4px,2px);pointer-events:none;
-  box-shadow:0 3px 10px color-mix(in srgb,#000 8%,transparent);
-  transition:opacity 120ms ease,transform 120ms ease;
+.terminal-sprite{
+  position:absolute;right:0;bottom:0;width:66px;height:66px;overflow:visible;
+  filter:drop-shadow(0 7px 14px color-mix(in srgb,#000 18%,transparent));
+  transition:transform 140ms steps(2,end);
 }
-.mascot-thought:after{content:"";position:absolute;right:-4px;bottom:7px;width:7px;height:7px;background:var(--bg);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:rotate(45deg)}
-.site-mascot:hover .mascot-thought,.site-mascot:focus-visible .mascot-thought,.site-mascot.is-speaking .mascot-thought{opacity:1;transform:translate(0,0)}
-.mascot-z{position:absolute;right:14px;top:4px;color:var(--muted);font:11px/1 var(--mono,var(--sans));opacity:0;transform:translateY(3px)}
-.site-mascot.is-sleeping .mascot-z{opacity:1;animation:mascot-z 1.8s ease-in-out infinite}
-.site-mascot.is-sleeping .mascot-eye-shape{transform:scaleY(.12);animation:none}
-.site-mascot.is-sleeping .mascot-tail-wrap{animation-play-state:paused}
-.site-mascot.is-reacting .mascot-cat{animation:mascot-hop 430ms cubic-bezier(.2,.8,.3,1)}
-.site-mascot.is-wave .mascot-paw-right{transform:rotate(-28deg) translate(-7px,-10px);transform-origin:61px 78px}
-.site-mascot.is-thinking .mascot-head-wrap{transform:rotate(8deg) translate(-2px,-2px)}
-.site-mascot.is-scan .mascot-pupil{animation:mascot-scan 700ms ease-in-out 1}
-.site-mascot.is-hide-scroll{transform:translateY(48px);opacity:.72}
-.site-mascot.is-context .mascot-collar{stroke-width:3}
-@keyframes mascot-blink{0%,45%,48%,100%{transform:scaleY(1)}46%,47%{transform:scaleY(.08)}}
-@keyframes mascot-tail-idle{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
-@keyframes mascot-hop{0%,100%{transform:translateY(0) scale(1)}42%{transform:translateY(-8px) scale(1.02)}}
-@keyframes mascot-scan{0%,100%{transform:translate(var(--eye-x),var(--eye-y))}30%{transform:translate(-2px,0)}70%{transform:translate(2px,0)}}
-@keyframes mascot-z{0%,100%{opacity:0;transform:translate(0,4px)}35%,70%{opacity:1}70%{transform:translate(4px,-5px)}}
+.terminal-shell{fill:var(--ink)}
+.terminal-screen{fill:var(--bg)}
+.terminal-antenna{fill:var(--ink);transform-origin:32px 10px;transition:transform 160ms steps(2,end)}
+.terminal-face{fill:var(--ink)}
+.terminal-eye{transform-origin:center;animation:terminal-blink 7.4s steps(1,end) infinite}
+.terminal-mouth{fill:var(--terminal-accent)}
+.terminal-led{fill:var(--terminal-accent);animation:terminal-led 2.2s steps(1,end) infinite}
+.terminal-buddy:hover .terminal-sprite,.terminal-buddy:focus-visible .terminal-sprite{transform:translateY(-2px)}
+.terminal-buddy:hover .terminal-antenna,.terminal-buddy:focus-visible .terminal-antenna{transform:rotate(10deg)}
+.terminal-buddy:focus-visible{outline:1px solid var(--focus);outline-offset:2px}
+.terminal-mini-screen{
+  position:absolute;right:20px;bottom:28px;width:31px;height:16px;
+  display:grid;align-content:center;justify-items:center;pointer-events:none;
+  color:var(--ink);text-transform:uppercase;overflow:hidden;
+}
+.terminal-mini-mode{font:700 5px/1 var(--mono,var(--sans));letter-spacing:.08em;color:var(--terminal-accent)}
+.terminal-mini-context{max-width:29px;font:700 5px/1.2 var(--mono,var(--sans));white-space:nowrap;overflow:hidden;text-overflow:clip}
+.terminal-panel{
+  position:absolute;right:68px;bottom:10px;width:238px;
+  padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  box-shadow:0 12px 34px color-mix(in srgb,#000 14%,transparent);
+}
+.terminal-panel[hidden]{display:none}
+.terminal-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.terminal-prompt{font:600 10px/1.2 var(--mono,var(--sans));color:var(--muted);letter-spacing:.01em}
+.terminal-close{width:22px;height:22px;padding:0;border:0;background:transparent;color:var(--muted);font:16px/1 var(--mono,var(--sans));cursor:pointer}
+.terminal-close:hover,.terminal-close:focus-visible{color:var(--ink)}
+.terminal-context{display:grid;grid-template-columns:45px 1fr;gap:8px;align-items:baseline;margin-bottom:8px}
+.terminal-context-key{font:9px/1.2 var(--mono,var(--sans));color:var(--muted);text-transform:uppercase}
+.terminal-context-name{font:600 10px/1.3 var(--mono,var(--sans));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.terminal-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.terminal-actions button{
+  min-width:0;display:grid;grid-template-columns:19px minmax(0,1fr);align-items:center;gap:5px;
+  padding:6px 6px;border:1px solid var(--line);background:transparent;color:var(--ink);
+  text-align:left;cursor:pointer;font:9px/1.2 var(--mono,var(--sans));
+}
+.terminal-actions button:hover,.terminal-actions button:focus-visible{border-color:var(--underline);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.terminal-actions button span{color:var(--terminal-accent);font-weight:700}
+.terminal-actions button b{font:inherit;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.terminal-actions button[hidden]{display:none}
+.terminal-rule{height:1px;background:var(--line);margin:8px 0}
+.terminal-status{margin-top:8px;min-height:11px;color:var(--muted);font:8px/1.3 var(--mono,var(--sans));text-transform:uppercase;letter-spacing:.06em}
+.site-terminal.is-active .terminal-led{animation-duration:.45s}
+.site-terminal.is-open .terminal-sprite{transform:translateY(-2px)}
+.site-terminal.is-open .terminal-mouth{width:8px;transform:translateX(-1px)}
+.site-terminal.is-scanning .terminal-eye-left{transform:translateX(-2px)}
+.site-terminal.is-scanning .terminal-eye-right{transform:translateX(2px)}
+.site-terminal.is-success .terminal-led{animation:none;opacity:1}
+@keyframes terminal-blink{0%,47%,49%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+@keyframes terminal-led{0%,55%,100%{opacity:1}56%,72%{opacity:.25}}
 @media(max-width:620px){
-  .site-mascot{right:6px;bottom:6px;width:72px;height:78px}
-  .mascot-cat{width:64px;height:68px}
-  .mascot-thought{right:60px;bottom:52px}
-  .mascot-z{right:10px;top:3px}
+  .site-terminal{right:7px;bottom:6px}
+  .terminal-buddy{width:66px;height:68px}
+  .terminal-sprite{width:58px;height:58px}
+  .terminal-mini-screen{right:17px;bottom:24px;width:27px;height:14px}
+  .terminal-panel{right:58px;bottom:6px;width:min(224px,calc(100vw - 82px))}
 }
 @media(prefers-reduced-motion:reduce){
-  .mascot-eye-shape,.mascot-tail-wrap,.mascot-z,.site-mascot.is-reacting .mascot-cat,.site-mascot.is-scan .mascot-pupil{animation:none!important}
-  .site-mascot,.mascot-pupil,.mascot-head-wrap,.mascot-paw-left,.mascot-paw-right,.mascot-thought{transition:none!important}
+  .terminal-eye,.terminal-led{animation:none!important}
+  .terminal-sprite,.terminal-antenna{transition:none!important}
 }
-@media print{.site-mascot{display:none!important}}
+@media print{.site-terminal{display:none!important}}
