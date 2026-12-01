@@ -22,196 +22,188 @@
 })();
 
 
-// Pixel portfolio terminal: contextual project controls + real site utilities.
+// Living research sprite: page-native context actions, no chatter.
 (() => {
-  const root=document.querySelector(".site-terminal");
-  const buddy=root?.querySelector(".terminal-buddy");
-  const panel=root?.querySelector(".terminal-panel");
-  if(!root||!buddy||!panel) return;
+  const root=document.querySelector(".site-sprite");
+  const home=root?.querySelector(".sprite-home");
+  const utility=root?.querySelector(".sprite-utility");
+  const label=root?.querySelector(".sprite-label");
+  if(!root||!home||!utility||!label) return;
 
-  const miniMode=root.querySelector(".terminal-mini-mode");
-  const miniContext=root.querySelector(".terminal-mini-context");
-  const contextName=root.querySelector(".terminal-context-name");
-  const primaryButton=root.querySelector('[data-terminal-action="primary"]');
-  const secondaryButton=root.querySelector('[data-terminal-action="secondary"]');
-  const primaryLabel=root.querySelector(".terminal-primary-label");
-  const secondaryLabel=root.querySelector(".terminal-secondary-label");
-  const status=root.querySelector(".terminal-status");
-  const themeLabel=root.querySelector(".terminal-theme-label");
-  const trailLabel=root.querySelector(".terminal-trail-label");
-  const majorIds=["research","ventures","projects","recognition","elsewhere"];
-  let context=null,statusTimer=0;
+  const themeControl=document.querySelector(".theme-control");
+  const trailToggle=document.querySelector(".trail-toggle");
+  const coarse=matchMedia("(pointer: coarse)");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 
-  const compact=s=>(s||"").replace(/\s+/g," ").trim();
-  const short=s=>{
-    const clean=compact(s).replace(/[^a-zA-Z0-9/+&.-]/g,"");
-    return (clean||"READY").slice(0,9).toUpperCase();
+  const projectBehaviors={
+    somno:{label:"sleep",cls:"is-sleeping"},
+    agnxiv:{label:"verify",cls:"is-verifying"},
+    k1:{label:"route",cls:"is-moving"},
+    copycat:{label:"split",cls:"is-split"},
+    theorica:{label:"test",cls:"is-thinking"}
   };
-  const linkLabel=a=>{
-    const t=compact(a?.textContent).replace(/[↗→]/g,"").trim();
-    if(/case study|proof page/i.test(t)) return "Open case";
-    if(/source|repository|code/i.test(t)) return "Source";
-    if(/product|live|verifier|workspace|demo/i.test(t)) return "Live";
-    if(/paper|pdf|manuscript/i.test(t)) return "Paper";
-    if(/experiment|report|reproduction/i.test(t)) return "Evidence";
-    if(/release|android/i.test(t)) return "Release";
-    return t.slice(0,18)||"Open";
-  };
-  function setStatus(message,ms=1300){
-    status.textContent=message;
-    clearTimeout(statusTimer);
-    statusTimer=setTimeout(()=>status.textContent="ready",ms);
+
+  let currentRecord=null,currentSection=null,idleTimer=0,pressTimer=0,scrollTimer=0,suppressClick=false;
+
+  function clearModes(){
+    root.classList.remove("is-moving","is-thinking","is-split","is-sleeping","is-verifying");
   }
-  function projectContext(article){
-    if(!article?.id) return null;
-    const title=compact(article.querySelector("h3")?.textContent||article.id);
-    const links=[...article.querySelectorAll(".record-links a[href]")];
-    const primary=links.find(a=>/work\//.test(a.getAttribute("href")||""))||links[0]||null;
-    const secondary=links.find(a=>a!==primary&&/(source|repository|live|product|verifier|experiment|report|paper|pdf|release|reproduction)/i.test(a.textContent))||links.find(a=>a!==primary)||null;
-    return {id:article.id,title,primary,secondary};
+  function setLabel(text){label.textContent=text;}
+  function setHome(){
+    root.classList.remove("is-perched");
+    root.style.removeProperty("--sprite-left");
+    root.style.removeProperty("--sprite-top");
   }
-  function applyContext(next){
-    context=next;
-    const title=context?.title||"page";
-    contextName.textContent=title;
-    miniMode.textContent=context?"CTX":"NAV";
-    miniContext.textContent=context?short(title):"READY";
-    root.classList.toggle("is-active",!!context);
-    if(context?.primary){
-      primaryButton.hidden=false;
-      primaryLabel.textContent=linkLabel(context.primary);
-    } else primaryButton.hidden=true;
-    if(context?.secondary){
-      secondaryButton.hidden=false;
-      secondaryLabel.textContent=linkLabel(context.secondary);
-    } else secondaryButton.hidden=true;
+  function perchBeside(el){
+    if(!el||coarse.matches||innerWidth<760){setHome();return;}
+    const r=el.getBoundingClientRect();
+    if(r.bottom<70||r.top>innerHeight-70){setHome();return;}
+    const left=Math.min(innerWidth-56,Math.max(8,r.right+10));
+    const top=Math.min(innerHeight-60,Math.max(8,r.top+Math.min(18,r.height*.18)));
+    root.style.setProperty("--sprite-left",left+"px");
+    root.style.setProperty("--sprite-top",top+"px");
+    root.classList.add("is-perched");
   }
-  function openPanel(force){
-    const open=typeof force==="boolean"?force:panel.hidden;
-    panel.hidden=!open;
-    buddy.setAttribute("aria-expanded",String(open));
-    root.classList.toggle("is-open",open);
-    if(open){
-      syncUtilities();
-      requestAnimationFrame(()=>panel.querySelector("button:not([hidden])")?.focus());
-    } else buddy.focus({preventScroll:true});
+  function wake(){
+    root.classList.remove("is-hidden");
+    clearTimeout(idleTimer);
+    idleTimer=setTimeout(()=>{
+      if(!currentRecord&&!currentSection){
+        clearModes();
+        root.classList.add("is-sleeping");
+        setLabel("idle");
+      }
+    },11000);
   }
-  function navigateAnchor(id){
-    const target=document.getElementById(id);
-    if(!target) return;
-    let p=target;
-    while(p){if(p instanceof HTMLDetailsElement)p.open=true;p=p.parentElement;}
-    history.replaceState(null,"","#"+id);
-    target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
-    applyContext(target.matches(".record")?projectContext(target):null);
-    openPanel(false);
+  function applyRecord(record){
+    currentSection=null;
+    currentRecord=record;
+    clearModes();
+    if(!record){setLabel("ready");setHome();return;}
+    const cfg=projectBehaviors[record.id]||{label:"open",cls:"is-thinking"};
+    root.classList.add(cfg.cls);
+    setLabel(cfg.label);
+    perchBeside(record);
+  }
+  function applySection(section){
+    currentRecord=null;
+    currentSection=section;
+    clearModes();
+    if(!section){setLabel("ready");setHome();return;}
+    setLabel(section.open?"close":"open");
+    root.classList.add("is-thinking");
+    perchBeside(section.querySelector("summary")||section);
+  }
+  function primaryLink(record){
+    if(!record) return null;
+    const links=[...record.querySelectorAll(".record-links a[href]")];
+    return links.find(a=>/work\//.test(a.getAttribute("href")||""))||links[0]||null;
   }
   function activateLink(a){
-    if(!a) return;
+    if(!a) return false;
     const href=a.getAttribute("href");
-    if(!href) return;
-    if(href.startsWith("#")) navigateAnchor(href.slice(1));
-    else if(/^https?:/i.test(a.href)) window.open(a.href,"_blank","noopener");
-    else location.href=a.href;
-  }
-  async function copyCurrent(){
-    const url=new URL(location.href);
-    if(context?.id) url.hash=context.id;
-    try{
-      await navigator.clipboard.writeText(url.href);
-      setStatus("link copied");
-      root.classList.add("is-success");
-      setTimeout(()=>root.classList.remove("is-success"),700);
-    }catch{
-      location.hash=context?.id||"";
-      setStatus("link selected");
+    if(!href) return false;
+    if(href.startsWith("#")){
+      const target=document.getElementById(href.slice(1));
+      target?.scrollIntoView({behavior:reduce.matches?"auto":"smooth",block:"start"});
+      return true;
     }
+    if(/^https?:/i.test(a.href)) window.open(a.href,"_blank","noopener");
+    else location.href=a.href;
+    return true;
   }
-  function currentMajorIndex(){
-    const y=scrollY+innerHeight*.36;
-    let best=0;
-    majorIds.forEach((id,i)=>{
-      const el=document.getElementById(id);
-      if(el&&el.offsetTop<=y) best=i;
-    });
-    return best;
-  }
-  function nextSection(){
-    const i=currentMajorIndex();
-    navigateAnchor(majorIds[Math.min(i+1,majorIds.length-1)]);
+  function nextMajor(){
+    const ids=["research","ventures","projects","recognition","elsewhere"];
+    const y=scrollY+innerHeight*.25;
+    const next=ids.map(id=>document.getElementById(id)).find(el=>el&&el.offsetTop>y);
+    (next||document.getElementById("about"))?.scrollIntoView({behavior:reduce.matches?"auto":"smooth",block:"start"});
   }
   function cycleTheme(){
-    const control=document.querySelector(".theme-control");
-    if(!control) return;
+    if(!themeControl) return;
     const order=["system","light","dark"];
     const current=document.documentElement.dataset.themePreference||"system";
     const next=order[(order.indexOf(current)+1)%order.length];
-    control.querySelector('button[data-choice="'+next+'"]')?.click();
-    syncUtilities();
-    setStatus("theme: "+next);
+    themeControl.querySelector('button[data-choice="'+next+'"]')?.click();
+    setLabel(next);
   }
   function toggleTrail(){
-    const toggle=document.querySelector(".trail-toggle");
-    if(!toggle||toggle.hidden){setStatus("trail unavailable");return;}
-    toggle.click();
-    requestAnimationFrame(syncUtilities);
-    setTimeout(syncUtilities,30);
-    setStatus("trail toggled");
+    if(!trailToggle||trailToggle.hidden){setLabel("no trail");return;}
+    trailToggle.click();
+    requestAnimationFrame(()=>setLabel(trailToggle.getAttribute("aria-pressed")==="true"?"trail on":"trail off"));
   }
-  function syncUtilities(){
-    const pref=document.documentElement.dataset.themePreference||"system";
-    themeLabel.textContent="Theme · "+pref;
-    const trail=document.querySelector(".trail-toggle");
-    const on=trail?.getAttribute("aria-pressed")==="true";
-    trailLabel.textContent=trail?.hidden?"Trail · off":"Trail · "+(on?"on":"off");
+  function flash(){
+    root.classList.remove("is-clicked");
+    void root.offsetWidth;
+    root.classList.add("is-clicked");
+    setTimeout(()=>root.classList.remove("is-clicked"),280);
+  }
+  function toggleUtility(force){
+    const open=typeof force==="boolean"?force:utility.hidden;
+    utility.hidden=!open;
   }
 
   document.addEventListener("pointerover",e=>{
-    const article=e.target instanceof Element?e.target.closest("article.record"):null;
-    if(article) applyContext(projectContext(article));
+    const target=e.target instanceof Element?e.target:null;
+    if(!target||root.contains(target)) return;
+    const record=target.closest("article.record");
+    if(record){wake();applyRecord(record);return;}
+    const section=target.closest("details.work-section");
+    if(section){wake();applySection(section);}
   },{passive:true});
+
   document.addEventListener("focusin",e=>{
-    const article=e.target instanceof Element?e.target.closest("article.record"):null;
-    if(article) applyContext(projectContext(article));
+    const target=e.target instanceof Element?e.target:null;
+    if(!target||root.contains(target)) return;
+    const record=target.closest("article.record");
+    if(record){wake();applyRecord(record);return;}
+    const section=target.closest("details.work-section");
+    if(section){wake();applySection(section);}
   });
 
-  buddy.addEventListener("click",()=>openPanel());
-  panel.addEventListener("click",e=>{
-    const button=e.target.closest("button");
-    if(!button) return;
-    const jump=button.dataset.terminalJump;
-    if(jump){navigateAnchor(jump);return;}
-    switch(button.dataset.terminalAction){
-      case "close": openPanel(false); break;
-      case "primary": activateLink(context?.primary); break;
-      case "secondary": activateLink(context?.secondary); break;
-      case "copy": copyCurrent(); break;
-      case "next": nextSection(); break;
-      case "top": scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});openPanel(false);break;
-      case "theme": cycleTheme(); break;
-      case "trail": toggleTrail(); break;
+  document.addEventListener("pointerout",e=>{
+    if(coarse.matches) return;
+    const from=e.target instanceof Element?e.target.closest("article.record,details.work-section"):null;
+    const to=e.relatedTarget instanceof Element?e.relatedTarget.closest("article.record,details.work-section"):null;
+    if(from&&from!==to&&!to){
+      currentRecord=null;currentSection=null;clearModes();setLabel("ready");setHome();
+    }
+  },{passive:true});
+
+  window.addEventListener("scroll",()=>{
+    root.classList.add("is-hidden");
+    clearTimeout(scrollTimer);
+    scrollTimer=setTimeout(()=>{root.classList.remove("is-hidden");if(currentRecord)perchBeside(currentRecord);else if(currentSection)perchBeside(currentSection.querySelector("summary")||currentSection);},180);
+  },{passive:true});
+
+  home.addEventListener("click",()=>{
+    if(suppressClick){suppressClick=false;return;}
+    wake();flash();
+    if(currentRecord&&activateLink(primaryLink(currentRecord))) return;
+    if(currentSection){currentSection.open=!currentSection.open;setLabel(currentSection.open?"close":"open");return;}
+    nextMajor();
+  });
+
+  home.addEventListener("pointerdown",()=>{
+    clearTimeout(pressTimer);
+    pressTimer=setTimeout(()=>{suppressClick=true;toggleUtility(true);},480);
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(type=>home.addEventListener(type,()=>clearTimeout(pressTimer)));
+
+  utility.addEventListener("click",e=>{
+    const btn=e.target.closest("button[data-sprite-action]");
+    if(!btn) return;
+    switch(btn.dataset.spriteAction){
+      case "theme":cycleTheme();break;
+      case "trail":toggleTrail();break;
+      case "top":scrollTo({top:0,behavior:reduce.matches?"auto":"smooth"});setLabel("top");break;
+      case "home":currentRecord=null;currentSection=null;clearModes();setHome();setLabel("ready");break;
+      case "close":toggleUtility(false);break;
     }
   });
-  document.addEventListener("keydown",e=>{
-    if(panel.hidden) return;
-    if(e.key==="Escape"){e.preventDefault();openPanel(false);return;}
-    if(e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement) return;
-    const key=e.key.toLowerCase();
-    const map={r:"research",b:"ventures",s:"projects",a:"recognition"};
-    if(map[key]){e.preventDefault();navigateAnchor(map[key]);return;}
-    if(key==="c"){e.preventDefault();copyCurrent();}
-    if(key==="n"){e.preventDefault();nextSection();}
-    if(key==="t"){e.preventDefault();cycleTheme();}
-  });
-  document.addEventListener("pointerdown",e=>{
-    if(!panel.hidden&&!root.contains(e.target)) openPanel(false);
-  });
-  window.addEventListener("scroll",()=>{
-    root.classList.add("is-scanning");
-    clearTimeout(root._scanTimer);
-    root._scanTimer=setTimeout(()=>root.classList.remove("is-scanning"),120);
-  },{passive:true});
+  document.addEventListener("pointerdown",e=>{if(!root.contains(e.target))toggleUtility(false);});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleUtility(false);});
 
-  applyContext(null);
-  syncUtilities();
+  clearModes();
+  setLabel("ready");
+  wake();
 })();
