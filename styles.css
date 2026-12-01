@@ -528,47 +528,47 @@ html{background:var(--bg)}
   --sprite-left:auto;
   --sprite-top:auto;
   position:fixed;right:18px;bottom:13px;z-index:40;
-  width:48px;height:48px;pointer-events:none;
+  width:50px;height:50px;pointer-events:none;
   font-family:var(--mono,var(--sans));
   transition:left 210ms cubic-bezier(.2,.8,.2,1),top 210ms cubic-bezier(.2,.8,.2,1),right 210ms cubic-bezier(.2,.8,.2,1),bottom 210ms cubic-bezier(.2,.8,.2,1),opacity 130ms ease,transform 130ms steps(2,end);
 }
 .site-sprite.is-perched{right:auto;bottom:auto;left:var(--sprite-left);top:var(--sprite-top)}
 .sprite-home{
-  position:relative;width:48px;height:48px;padding:0;border:0;background:transparent;
+  position:relative;width:50px;height:50px;padding:0;border:0;background:transparent;
   color:var(--ink);cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;
 }
 .sprite-mark{
-  position:absolute;left:7px;top:6px;width:35px;height:40px;display:block;overflow:visible;
+  position:absolute;left:6px;top:4px;width:39px;height:39px;display:block;overflow:visible;
   filter:drop-shadow(0 5px 10px color-mix(in srgb,#000 14%,transparent));
-  transform-origin:50% 80%;
+  transform-origin:50% 78%;
   transition:transform 120ms steps(2,end),filter 120ms steps(2,end);
 }
-.sprite-body{fill:var(--ink)}
+.sprite-glyph{fill:var(--ink)}
 .sprite-eye{fill:var(--bg);transform-origin:center;animation:sprite-blink 7.4s steps(1,end) infinite}
 .sprite-pupil{fill:var(--ink);transform:translate(var(--sprite-eye-x),var(--sprite-eye-y));transition:transform 70ms steps(2,end)}
 .sprite-accent{fill:var(--sprite-accent);animation:sprite-pulse 2.4s steps(1,end) infinite}
-.sprite-mouth{fill:var(--bg)}
-.sprite-scan-line{fill:var(--sprite-accent);opacity:0}
+.sprite-scan-line,.sprite-check{fill:var(--sprite-accent);opacity:0}
 .sprite-home:hover .sprite-mark,.sprite-home:focus-visible .sprite-mark{transform:translateY(-2px)}
 .sprite-home:focus-visible{outline:1px solid var(--focus);outline-offset:1px}
 .site-sprite.is-hidden{opacity:.25;transform:translateY(7px)}
 .site-sprite.is-clicked .sprite-mark{animation:sprite-pop .24s steps(2,end)}
-.site-sprite.is-sleeping .sprite-mark{transform:translateY(6px) scaleY(.84)}
-.site-sprite.is-sleeping .sprite-eye{animation:none;transform:scaleY(.18)}
+.site-sprite.is-sleeping .sprite-mark{transform:translateY(7px) scaleY(.8)}
+.site-sprite.is-sleeping .sprite-eye{animation:none;transform:scaleY(.12)}
 .site-sprite.is-sleeping .sprite-pupil{opacity:0}
-.site-sprite.is-sleeping .sprite-accent{opacity:.3;animation:none}
+.site-sprite.is-sleeping .sprite-accent{opacity:.28;animation:none}
 .site-sprite.is-verifying .sprite-scan-line{opacity:1;animation:sprite-scan-line .75s steps(4,end) infinite}
+.site-sprite.is-verifying .sprite-check{opacity:1;animation:sprite-check .9s steps(2,end) infinite}
 .site-sprite.is-routing .sprite-mark{animation:sprite-route 1.25s steps(5,end) infinite}
 .site-sprite.is-routing .sprite-accent{animation:sprite-route-accent .5s steps(2,end) infinite}
-.site-sprite.is-split .sprite-mark{filter:drop-shadow(9px 0 0 color-mix(in srgb,var(--ink) 72%,transparent)) drop-shadow(0 5px 10px color-mix(in srgb,#000 14%,transparent));animation:sprite-split .85s steps(2,end) infinite}
+.site-sprite.is-split .sprite-mark{filter:drop-shadow(10px 0 0 color-mix(in srgb,var(--ink) 72%,transparent)) drop-shadow(0 5px 10px color-mix(in srgb,#000 14%,transparent));animation:sprite-split .85s steps(2,end) infinite}
 .site-sprite.is-testing .sprite-mark{animation:sprite-test 1.05s steps(3,end) infinite}
 .site-sprite.is-section .sprite-mark{transform:translateY(2px) scale(.92)}
 .sprite-utility{
-  position:absolute;right:44px;bottom:22px;width:92px;padding:6px;display:grid;gap:4px;
+  position:absolute;right:46px;bottom:23px;width:92px;padding:6px;display:grid;gap:4px;
   border:1px solid var(--line);background:var(--bg);box-shadow:0 10px 28px color-mix(in srgb,#000 14%,transparent);
   pointer-events:auto;
 }
-.site-sprite.is-perched .sprite-utility{right:auto;left:43px;bottom:auto;top:0}
+.site-sprite.is-perched .sprite-utility{right:auto;left:45px;bottom:auto;top:0}
 .sprite-utility[hidden]{display:none}
 .sprite-utility button{
   padding:5px 6px;border:1px solid var(--line);background:transparent;color:var(--ink);
@@ -579,18 +579,19 @@ html{background:var(--bg)}
 @keyframes sprite-pulse{0%,62%,100%{opacity:1}63%,76%{opacity:.32}}
 @keyframes sprite-pop{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.04)}}
 @keyframes sprite-scan-line{0%{transform:translateY(0)}100%{transform:translateY(10px)}}
+@keyframes sprite-check{0%,45%{opacity:0}46%,100%{opacity:1}}
 @keyframes sprite-route{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px) translateY(-1px)}40%{transform:translateX(3px)}60%{transform:translateX(10px) translateY(-1px)}80%{transform:translateX(2px)}}
 @keyframes sprite-route-accent{0%,100%{opacity:1}50%{opacity:.25}}
 @keyframes sprite-split{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
 @keyframes sprite-test{0%,100%{transform:scaleX(1)}45%{transform:scaleX(-1)}70%{transform:scaleX(-1)}}
 @media(max-width:760px){
-  .site-sprite{right:8px;bottom:8px;width:44px;height:44px}
+  .site-sprite{right:8px;bottom:8px;width:46px;height:46px}
   .site-sprite.is-perched{right:8px;bottom:8px;left:auto!important;top:auto!important}
-  .sprite-home{width:44px;height:44px}
-  .sprite-mark{width:32px;height:36px;left:6px;top:5px}
-  .sprite-utility{right:39px;bottom:18px}
+  .sprite-home{width:46px;height:46px}
+  .sprite-mark{width:35px;height:35px;left:6px;top:4px}
+  .sprite-utility{right:41px;bottom:19px}
 }
 @media(prefers-reduced-motion:reduce){
-  .site-sprite,.sprite-mark,.sprite-eye,.sprite-pupil,.sprite-accent,.sprite-scan-line{animation:none!important;transition:none!important}
+  .site-sprite,.sprite-mark,.sprite-eye,.sprite-pupil,.sprite-accent,.sprite-scan-line,.sprite-check{animation:none!important;transition:none!important}
 }
 @media print{.site-sprite{display:none!important}}
