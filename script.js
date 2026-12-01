@@ -63,7 +63,8 @@
     root.classList.add("is-perched");
   }
   function wake(){
-    root.classList.remove("is-hidden","is-sleeping");
+    root.classList.remove("is-hidden");
+    if(currentRecord?.id!=="somno") root.classList.remove("is-sleeping");
     clearTimeout(idleTimer);
     idleTimer=setTimeout(()=>{
       if(!currentRecord&&!currentSection){
