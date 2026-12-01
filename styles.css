@@ -486,3 +486,11 @@ html{background:var(--bg)}
 /* Keep the selected-work and archive rules separated by a single deliberate interval. */
 .home .featured-work+.work-index{margin-top:28px}
 @media(max-width:620px){.home .featured-work+.work-index{margin-top:24px}}
+
+/* Discreet direct CV action; no new navigation or viewer. */
+.home .intro{position:relative}
+.home .intro h1{padding-right:86px}
+.home .intro .cv-button{position:absolute;top:0;right:0;display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:3px 10px;border:1px solid var(--line);color:var(--ink);font-size:12px;font-weight:450;line-height:1.5;text-decoration:none;border-radius:3px;transition:border-color 120ms ease,background 120ms ease}
+.home .intro .cv-button span{color:var(--muted);font-size:11px}
+.home .intro .cv-button:hover{border-color:var(--underline);background:var(--line)}
+@media(max-width:620px){.home .intro .cv-button{min-height:32px}.home .intro h1{padding-right:76px}}
