@@ -497,7 +497,7 @@ html{background:var(--bg)}
 
 
 /* Responsive concept diagrams */
-.case-concept{margin:6px 0 0;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.case-concept{margin:6px 0 0;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scrollbar-width:thin}
 .concept-canvas{--cd-bg:#faf9f5;--cd-panel:#f0efeb;--cd-panel-2:#e8e7e2;--cd-ink:#151515;--cd-text:#3d3d3a;--cd-muted:#6e6e68;--cd-line:#a9aaa5;--cd-soft:#d9d9d3;--cd-accent:#dde7d7;--cd-accent-line:#82977b;min-width:700px;aspect-ratio:4/3;background:var(--cd-bg);color:var(--cd-text);border:1px solid var(--line);padding:30px 32px 26px;display:flex;flex-direction:column;gap:22px;font-family:var(--sans)}
 .concept-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding-bottom:17px;border-bottom:1px solid var(--cd-line)}
 .concept-title{min-width:0}.concept-title strong{display:block;color:var(--cd-ink);font-size:34px;line-height:1.05;font-weight:650;letter-spacing:-.05em}.concept-title span{display:block;margin-top:6px;color:var(--cd-text);font-size:16px;line-height:1.4}
@@ -526,5 +526,5 @@ html{background:var(--bg)}
 .case-concept figcaption{margin-top:9px;font-size:11px;line-height:1.55;color:var(--muted)}
 @media(prefers-color-scheme:dark){:root:not([data-theme]) .concept-canvas{--cd-bg:#0f1011;--cd-panel:#1b1d1f;--cd-panel-2:#292b2d;--cd-ink:#f2eee5;--cd-text:#d1cdc5;--cd-muted:#aaa69f;--cd-line:#666a6d;--cd-soft:#3b3e40;--cd-accent:#3c4d38;--cd-accent-line:#9ab28e}}
 :root[data-theme=dark] .concept-canvas{--cd-bg:#0f1011;--cd-panel:#1b1d1f;--cd-panel-2:#292b2d;--cd-ink:#f2eee5;--cd-text:#d1cdc5;--cd-muted:#aaa69f;--cd-line:#666a6d;--cd-soft:#3b3e40;--cd-accent:#3c4d38;--cd-accent-line:#9ab28e}
-@media(max-width:620px){.concept-canvas{min-width:760px;padding:24px 25px 22px}.case-concept{margin-inline:-20px;padding-inline:20px}.concept-title strong{font-size:31px}}
+@media(max-width:620px){.concept-canvas{min-width:760px;padding:24px 25px 22px}.concept-title strong{font-size:31px}}
 @media print{.case-concept{overflow:visible}.concept-canvas{min-width:0;width:100%;aspect-ratio:auto;break-inside:avoid;--cd-bg:#fff;--cd-panel:#f4f4f1;--cd-panel-2:#ecece8;--cd-ink:#111;--cd-text:#333;--cd-line:#aaa;--cd-soft:#ddd;--cd-accent:#e8eee4;--cd-accent-line:#879a7f}}
