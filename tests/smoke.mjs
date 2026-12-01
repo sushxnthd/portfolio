@@ -67,7 +67,7 @@ try{
     assert.equal(await page.locator(".work-section[open]").count(),0);
     assert.equal(await page.locator(".recent-list li").count(),5);
     assert.equal(await page.locator("#now").count(),0);
-    assert.equal(await page.locator(".featured-work + .work-index").count(),1);
+    assert.equal(await page.locator(".featured-work + .about + .work-index").count(),1);
     assert.equal(await page.locator("body").evaluate(el=>getComputedStyle(el).fontSize),"16px");
     assert.equal(await page.locator(".work-preview").first().evaluate(el=>getComputedStyle(el).fontSize),"14px");
     assert.equal(await page.locator(".work-summary").first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(" ").length),width<=620?2:3);
