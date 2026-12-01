@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Read Sushanth Dasari's curriculum vitae in your browser.">
+<title>Sushanth Dasari — CV</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.cv-viewer{--measure:940px;padding:48px 0 32px}
+.cv-viewer .viewer-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:32px}
+.cv-viewer .viewer-nav a{color:var(--muted)}
+.cv-viewer .viewer-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin-bottom:17px}
+.cv-viewer h1{font-size:23px;font-weight:560;letter-spacing:-.045em;line-height:1.3}
+.cv-viewer .viewer-label{font-size:13px;color:var(--muted);margin-top:5px}
+.cv-viewer .viewer-actions{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px}
+.cv-viewer .document-frame{display:block;width:100%;height:calc(100dvh - 192px);min-height:520px;border:1px solid var(--line);background:#f5f5f5;border-radius:0}
+.cv-viewer .viewer-fallback{padding:28px;font-size:14px;line-height:1.7}
+.cv-viewer .viewer-note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6}
+.cv-viewer .footer{margin-top:24px;border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:620px){.cv-viewer{width:calc(100% - 32px);padding:30px 0 24px}.cv-viewer .viewer-nav{margin-bottom:24px}.cv-viewer .document-frame{height:70dvh;min-height:350px}.cv-viewer .viewer-head{gap:12px}.cv-viewer h1{font-size:21px}}
+</style>
+</head>
+<body>
+<main class="site cv-viewer" id="main">
+<nav class="viewer-nav" aria-label="CV navigation"><a href="../">← Portfolio</a><a href="./">Accessible HTML version</a></nav>
+<header class="viewer-head"><div><h1>Sushanth Dasari</h1><p class="viewer-label">Curriculum vitae</p></div><div class="viewer-actions"><a href="../cv.pdf" target="_blank" rel="noopener">Open PDF in new tab ↗</a><a href="../cv.pdf" download="Sushanth_Dasari_CV.pdf">Download PDF ↓</a></div></header>
+<object class="document-frame" data="../cv.pdf#view=FitH" type="application/pdf" aria-label="Curriculum vitae PDF"><div class="viewer-fallback"><p>This browser cannot display the embedded PDF.</p><p><a href="../cv.pdf">Open the PDF directly</a> or <a href="./">read the full HTML CV</a>.</p></div></object>
+<p class="viewer-note">If the document does not appear, <a href="../cv.pdf" target="_blank" rel="noopener">open it directly</a> or <a href="./">read the HTML version</a>. No sign-in required.</p>
+<footer class="footer"><span>Curriculum vitae</span><a href="https://github.com/sushxnthd/portfolio/blob/main/EVIDENCE.md">Source &amp; evidence ↗</a></footer>
+</main>
+</body>
+</html>
