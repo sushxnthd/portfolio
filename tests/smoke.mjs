@@ -262,7 +262,7 @@ try{
   await trail.mouse.move(40,180);
   await trail.mouse.move(140,180);
   assert(await trail.locator(".image-trail__item").count()>0);
-  await trail.locator(".intro a").hover();
+  await trail.locator(".intro a").first().hover();
   assert.equal(await trail.locator(".image-trail__item").count(),0);
   await trail.mouse.move(40,180);
   await trail.mouse.move(140,180);
