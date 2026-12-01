@@ -523,43 +523,68 @@ html{background:var(--bg)}
 /* Personal research mascot */
 .site-mascot{
   --eye-x:0px;--eye-y:0px;
-  position:fixed;right:20px;bottom:18px;z-index:30;
-  width:42px;height:42px;padding:0;border:0;background:transparent;
-  color:var(--ink);cursor:pointer;display:grid;place-items:center;
+  --mascot-fur:color-mix(in srgb,var(--ink) 92%,var(--bg) 8%);
+  --mascot-face:var(--bg);
+  --mascot-accent:#82977b;
+  position:fixed;right:18px;bottom:12px;z-index:30;
+  width:92px;height:98px;padding:0;border:0;background:transparent;
+  color:var(--mascot-fur);cursor:pointer;display:grid;place-items:end center;
   -webkit-tap-highlight-color:transparent;
+  transition:transform 220ms cubic-bezier(.2,.8,.3,1),opacity 180ms ease;
 }
 .mascot-cat{
-  width:30px;height:30px;display:block;overflow:visible;
-  filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--bg) 78%,transparent));
-  transition:transform 140ms ease;
+  width:82px;height:86px;display:block;overflow:visible;
+  filter:drop-shadow(0 8px 16px color-mix(in srgb,#000 18%,transparent));
+  transform-origin:50% 100%;
 }
-.pixel-cat-body{fill:currentColor}
-.pixel-cat-face{fill:var(--bg)}
-.pixel-eye{transform:translate(var(--eye-x),var(--eye-y));transition:transform 70ms steps(2,end)}
-.pixel-nose{fill:var(--bg)}
-.pixel-status{fill:#82977b}
-.site-mascot:hover .mascot-cat,.site-mascot:focus-visible .mascot-cat{transform:translateY(-1px)}
-.site-mascot:focus-visible{outline:1px solid var(--focus);outline-offset:3px}
+.mascot-head,.mascot-body{fill:var(--mascot-fur)}
+.mascot-chest{fill:none;stroke:color-mix(in srgb,var(--mascot-face) 35%,transparent);stroke-width:1.5;stroke-linecap:round}
+.mascot-ear-detail,.mascot-paw,.mascot-mouth,.mascot-whiskers{fill:none;stroke:var(--mascot-face);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mascot-eye-shape{fill:var(--mascot-face);transform-origin:center;animation:mascot-blink 8.4s infinite}
+.mascot-pupil{fill:var(--mascot-accent);transform:translate(var(--eye-x),var(--eye-y));transition:transform 70ms ease-out}
+.mascot-nose{fill:var(--mascot-face)}
+.mascot-tail{fill:none;stroke:var(--mascot-fur);stroke-width:8;stroke-linecap:round}
+.mascot-tail-wrap{transform-origin:66px 72px;animation:mascot-tail-idle 3.8s ease-in-out infinite}
+.mascot-collar{fill:none;stroke:var(--mascot-accent);stroke-width:2.4;stroke-linecap:round}
+.mascot-tag{fill:var(--mascot-accent)}
+.mascot-head-wrap{transform-origin:48px 55px;transition:transform 180ms ease}
+.mascot-paw-left,.mascot-paw-right{transition:transform 180ms ease}
+.site-mascot:hover .mascot-head-wrap,.site-mascot:focus-visible .mascot-head-wrap{transform:rotate(-3deg) translateY(-1px)}
+.site-mascot:hover .mascot-tail-wrap,.site-mascot:focus-visible .mascot-tail-wrap{animation-duration:.8s}
+.site-mascot:focus-visible{outline:1px solid var(--focus);outline-offset:0;border-radius:4px}
 .mascot-thought{
-  position:absolute;right:35px;bottom:26px;white-space:nowrap;
-  color:var(--muted);font:10px/1.2 var(--mono,var(--sans));
-  opacity:0;transform:translateY(2px);pointer-events:none;
+  position:absolute;right:75px;bottom:64px;min-width:max-content;white-space:nowrap;
+  padding:5px 8px;border:1px solid var(--line);background:var(--bg);
+  color:var(--muted);font:10px/1.25 var(--mono,var(--sans));
+  opacity:0;transform:translate(4px,2px);pointer-events:none;
+  box-shadow:0 3px 10px color-mix(in srgb,#000 8%,transparent);
   transition:opacity 120ms ease,transform 120ms ease;
 }
-.site-mascot:hover .mascot-thought,.site-mascot:focus-visible .mascot-thought,.site-mascot.is-speaking .mascot-thought{opacity:1;transform:translateY(0)}
-.site-mascot.is-reacting .mascot-cat{animation:pixel-cat-react 320ms steps(3,end)}
-.site-mascot.is-reacting .pixel-status{animation:pixel-status-flash 320ms steps(2,end)}
-.pixel-eye-left,.pixel-eye-right{transform-origin:center;animation:pixel-blink 8s steps(1,end) infinite}
-@keyframes pixel-blink{0%,47%,49%,100%{opacity:1}48%{opacity:0}}
-@keyframes pixel-cat-react{0%,100%{transform:translateY(0)}40%{transform:translateY(-3px)}70%{transform:translateY(-1px)}}
-@keyframes pixel-status-flash{0%,100%{opacity:1}50%{opacity:.2}}
+.mascot-thought:after{content:"";position:absolute;right:-4px;bottom:7px;width:7px;height:7px;background:var(--bg);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:rotate(45deg)}
+.site-mascot:hover .mascot-thought,.site-mascot:focus-visible .mascot-thought,.site-mascot.is-speaking .mascot-thought{opacity:1;transform:translate(0,0)}
+.mascot-z{position:absolute;right:14px;top:4px;color:var(--muted);font:11px/1 var(--mono,var(--sans));opacity:0;transform:translateY(3px)}
+.site-mascot.is-sleeping .mascot-z{opacity:1;animation:mascot-z 1.8s ease-in-out infinite}
+.site-mascot.is-sleeping .mascot-eye-shape{transform:scaleY(.12);animation:none}
+.site-mascot.is-sleeping .mascot-tail-wrap{animation-play-state:paused}
+.site-mascot.is-reacting .mascot-cat{animation:mascot-hop 430ms cubic-bezier(.2,.8,.3,1)}
+.site-mascot.is-wave .mascot-paw-right{transform:rotate(-28deg) translate(-7px,-10px);transform-origin:61px 78px}
+.site-mascot.is-thinking .mascot-head-wrap{transform:rotate(8deg) translate(-2px,-2px)}
+.site-mascot.is-scan .mascot-pupil{animation:mascot-scan 700ms ease-in-out 1}
+.site-mascot.is-hide-scroll{transform:translateY(48px);opacity:.72}
+.site-mascot.is-context .mascot-collar{stroke-width:3}
+@keyframes mascot-blink{0%,45%,48%,100%{transform:scaleY(1)}46%,47%{transform:scaleY(.08)}}
+@keyframes mascot-tail-idle{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+@keyframes mascot-hop{0%,100%{transform:translateY(0) scale(1)}42%{transform:translateY(-8px) scale(1.02)}}
+@keyframes mascot-scan{0%,100%{transform:translate(var(--eye-x),var(--eye-y))}30%{transform:translate(-2px,0)}70%{transform:translate(2px,0)}}
+@keyframes mascot-z{0%,100%{opacity:0;transform:translate(0,4px)}35%,70%{opacity:1}70%{transform:translate(4px,-5px)}}
 @media(max-width:620px){
-  .site-mascot{right:10px;bottom:10px;width:38px;height:38px}
-  .mascot-cat{width:27px;height:27px}
-  .mascot-thought{right:31px;bottom:24px}
+  .site-mascot{right:6px;bottom:6px;width:72px;height:78px}
+  .mascot-cat{width:64px;height:68px}
+  .mascot-thought{right:60px;bottom:52px}
+  .mascot-z{right:10px;top:3px}
 }
 @media(prefers-reduced-motion:reduce){
-  .pixel-eye-left,.pixel-eye-right,.site-mascot.is-reacting .mascot-cat,.site-mascot.is-reacting .pixel-status{animation:none!important}
-  .pixel-eye,.mascot-cat,.mascot-thought{transition:none!important}
+  .mascot-eye-shape,.mascot-tail-wrap,.mascot-z,.site-mascot.is-reacting .mascot-cat,.site-mascot.is-scan .mascot-pupil{animation:none!important}
+  .site-mascot,.mascot-pupil,.mascot-head-wrap,.mascot-paw-left,.mascot-paw-right,.mascot-thought{transition:none!important}
 }
 @media print{.site-mascot{display:none!important}}
