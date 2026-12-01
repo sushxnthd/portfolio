@@ -521,12 +521,45 @@ html{background:var(--bg)}
 
 
 /* Personal research mascot */
-.site-mascot{--eye-x:0px;--eye-y:0px;position:fixed;right:18px;bottom:16px;z-index:30;width:50px;height:50px;padding:0;border:0;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
-.mascot-cat{width:42px;height:42px;display:block;overflow:visible;filter:drop-shadow(0 2px 8px color-mix(in srgb,var(--bg) 68%,transparent))}
-.mascot-head,.mascot-body,.mascot-tail,.mascot-face{fill:var(--bg);stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}.mascot-body{fill:var(--bg)}
-.mascot-eyes ellipse{fill:var(--bg);stroke:currentColor;stroke-width:1.15;transform-origin:center;animation:mascot-blink 7.6s infinite}.mascot-pupil{fill:currentColor;transform:translate(var(--eye-x),var(--eye-y));transition:transform 80ms linear}.mascot-status{fill:var(--accent,#7f9479);stroke:var(--bg);stroke-width:1}.mascot-tail{transform-origin:35px 35px;transition:transform 180ms ease}.site-mascot:hover .mascot-tail,.site-mascot:focus-visible .mascot-tail{transform:rotate(-8deg)}
-.site-mascot:focus-visible{outline:1px solid var(--focus);outline-offset:3px;border-radius:2px}.mascot-thought{position:absolute;right:39px;bottom:35px;white-space:nowrap;padding:4px 7px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:10px/1.3 var(--mono,var(--sans));opacity:0;transform:translateY(3px);pointer-events:none;transition:opacity 140ms ease,transform 140ms ease}.site-mascot:hover .mascot-thought,.site-mascot:focus-visible .mascot-thought,.site-mascot.is-speaking .mascot-thought{opacity:1;transform:translateY(0)}.site-mascot.is-reacting .mascot-cat{animation:mascot-hop 420ms cubic-bezier(.2,.8,.3,1)}
-@keyframes mascot-blink{0%,46%,49%,100%{transform:scaleY(1)}47%,48%{transform:scaleY(.08)}}@keyframes mascot-hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-4px)}}
-@media(max-width:620px){.site-mascot{right:10px;bottom:10px;width:46px;height:46px}.mascot-cat{width:37px;height:37px}.mascot-thought{right:34px;bottom:32px}}
-@media(prefers-reduced-motion:reduce){.mascot-eyes ellipse,.site-mascot.is-reacting .mascot-cat{animation:none!important}.mascot-pupil,.mascot-tail,.mascot-thought{transition:none!important}}
+.site-mascot{
+  --eye-x:0px;--eye-y:0px;
+  position:fixed;right:20px;bottom:18px;z-index:30;
+  width:42px;height:42px;padding:0;border:0;background:transparent;
+  color:var(--ink);cursor:pointer;display:grid;place-items:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.mascot-cat{
+  width:30px;height:30px;display:block;overflow:visible;
+  filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--bg) 78%,transparent));
+  transition:transform 140ms ease;
+}
+.pixel-cat-body{fill:currentColor}
+.pixel-cat-face{fill:var(--bg)}
+.pixel-eye{transform:translate(var(--eye-x),var(--eye-y));transition:transform 70ms steps(2,end)}
+.pixel-nose{fill:var(--bg)}
+.pixel-status{fill:#82977b}
+.site-mascot:hover .mascot-cat,.site-mascot:focus-visible .mascot-cat{transform:translateY(-1px)}
+.site-mascot:focus-visible{outline:1px solid var(--focus);outline-offset:3px}
+.mascot-thought{
+  position:absolute;right:35px;bottom:26px;white-space:nowrap;
+  color:var(--muted);font:10px/1.2 var(--mono,var(--sans));
+  opacity:0;transform:translateY(2px);pointer-events:none;
+  transition:opacity 120ms ease,transform 120ms ease;
+}
+.site-mascot:hover .mascot-thought,.site-mascot:focus-visible .mascot-thought,.site-mascot.is-speaking .mascot-thought{opacity:1;transform:translateY(0)}
+.site-mascot.is-reacting .mascot-cat{animation:pixel-cat-react 320ms steps(3,end)}
+.site-mascot.is-reacting .pixel-status{animation:pixel-status-flash 320ms steps(2,end)}
+.pixel-eye-left,.pixel-eye-right{transform-origin:center;animation:pixel-blink 8s steps(1,end) infinite}
+@keyframes pixel-blink{0%,47%,49%,100%{opacity:1}48%{opacity:0}}
+@keyframes pixel-cat-react{0%,100%{transform:translateY(0)}40%{transform:translateY(-3px)}70%{transform:translateY(-1px)}}
+@keyframes pixel-status-flash{0%,100%{opacity:1}50%{opacity:.2}}
+@media(max-width:620px){
+  .site-mascot{right:10px;bottom:10px;width:38px;height:38px}
+  .mascot-cat{width:27px;height:27px}
+  .mascot-thought{right:31px;bottom:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pixel-eye-left,.pixel-eye-right,.site-mascot.is-reacting .mascot-cat,.site-mascot.is-reacting .pixel-status{animation:none!important}
+  .pixel-eye,.mascot-cat,.mascot-thought{transition:none!important}
+}
 @media print{.site-mascot{display:none!important}}
