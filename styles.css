@@ -506,3 +506,15 @@ html{background:var(--bg)}
 @media(prefers-color-scheme:dark){:root:not([data-theme]) .case-concept-image .diagram-light{display:none}:root:not([data-theme]) .case-concept-image .diagram-dark{display:block}}
 @media(max-width:760px){.case-concept-image img{min-width:680px}}
 @media print{.case-concept-image{overflow:visible}.case-concept-image img{min-width:0;border-color:#ddd}.case-concept-image .diagram-light{display:block!important}.case-concept-image .diagram-dark{display:none!important}}
+
+
+/* Main archive concept diagrams */
+.record-concept-image{margin:16px 0 0;width:100%;max-width:680px;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.record-concept-image img{display:block;width:100%;height:auto;border:1px solid var(--line);background:var(--figure-bg)}
+.record-concept-image .diagram-dark{display:none}
+:root[data-theme=dark] .record-concept-image .diagram-light{display:none}
+:root[data-theme=dark] .record-concept-image .diagram-dark{display:block}
+.record-concept-image figcaption{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.55}
+@media(prefers-color-scheme:dark){:root:not([data-theme]) .record-concept-image .diagram-light{display:none}:root:not([data-theme]) .record-concept-image .diagram-dark{display:block}}
+@media(max-width:620px){.record-concept-image img{min-width:620px}}
+@media print{.record-concept-image{overflow:visible;max-width:none}.record-concept-image img{min-width:0;border-color:#ddd}.record-concept-image .diagram-light{display:block!important}.record-concept-image .diagram-dark{display:none!important}}
