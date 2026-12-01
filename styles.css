@@ -528,3 +528,15 @@ html{background:var(--bg)}
 :root[data-theme=dark] .concept-canvas{--cd-bg:#0f1011;--cd-panel:#1b1d1f;--cd-panel-2:#292b2d;--cd-ink:#f2eee5;--cd-text:#d1cdc5;--cd-muted:#aaa69f;--cd-line:#666a6d;--cd-soft:#3b3e40;--cd-accent:#3c4d38;--cd-accent-line:#9ab28e}
 @media(max-width:620px){.concept-canvas{min-width:760px;padding:24px 25px 22px}.concept-title strong{font-size:31px}}
 @media print{.case-concept{overflow:visible}.concept-canvas{min-width:0;width:100%;aspect-ratio:auto;break-inside:avoid;--cd-bg:#fff;--cd-panel:#f4f4f1;--cd-panel-2:#ecece8;--cd-ink:#111;--cd-text:#333;--cd-line:#aaa;--cd-soft:#ddd;--cd-accent:#e8eee4;--cd-accent-line:#879a7f}}
+
+
+/* Theme-aware concept images */
+.case-concept-image{margin:6px 0 0;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.case-concept-image img{display:block;width:100%;min-width:700px;height:auto;border:1px solid var(--line);background:var(--figure-bg)}
+.case-concept-image .diagram-dark{display:none}
+:root[data-theme=dark] .case-concept-image .diagram-light{display:none}
+:root[data-theme=dark] .case-concept-image .diagram-dark{display:block}
+.case-concept-image figcaption{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.5}
+@media(prefers-color-scheme:dark){:root:not([data-theme]) .case-concept-image .diagram-light{display:none}:root:not([data-theme]) .case-concept-image .diagram-dark{display:block}}
+@media(max-width:760px){.case-concept-image img{min-width:680px}}
+@media print{.case-concept-image{overflow:visible}.case-concept-image img{min-width:0;border-color:#ddd}.case-concept-image .diagram-light{display:block!important}.case-concept-image .diagram-dark{display:none!important}}
